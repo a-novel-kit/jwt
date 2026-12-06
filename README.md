@@ -15,27 +15,13 @@ A modular JWT, JWS, JWE, and JWK library for Go.
 
 ![Coverage graph](https://codecov.io/gh/a-novel-kit/jwt/graphs/sunburst.svg)
 
-## What this is
-
-`github.com/a-novel-kit/jwt/v2` builds and reads JSON Web Tokens from composable parts. The root
-package produces and consumes tokens. Plugins sign, verify, encrypt, or decrypt them, and claims
-checks validate their content.
-
-The library exposes the JOSE standards directly. Use it when an application needs control over token
-headers, algorithms, key material, and the order in which plugins transform a token.
-
-The application owns key storage and distribution. The `jwk` package generates, parses, validates,
-and caches JSON Web Keys, while persisting private keys and publishing public key sets stay with the
-caller.
-
-The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/a-novel-kit/jwt/v2) is the full reference.
-
 ## Installation
 
 ```bash
 go get github.com/a-novel-kit/jwt/v2
 ```
 
+The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/a-novel-kit/jwt/v2) is the full reference.
 A release that requires action from consumers comes with a
 [migration guide](docs/migrations/README.md).
 
