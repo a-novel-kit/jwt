@@ -48,15 +48,13 @@ func NewBasicClaims(payload any, config ClaimsProducerConfig) (*jwa.Claims, erro
 	}
 
 	claims := &jwa.Claims{
-		ClaimsCommon: jwa.ClaimsCommon{
-			Iss: config.Issuer,
-			Sub: config.Subject,
-			Aud: config.Audience,
-			Exp: exp,
-			Nbf: now.Unix(),
-			Iat: now.Unix(),
-			Jti: uuid.NewString(),
-		},
+		Iss:     config.Issuer,
+		Sub:     config.Subject,
+		Aud:     config.Audience,
+		Exp:     exp,
+		Nbf:     now.Unix(),
+		Iat:     now.Unix(),
+		Jti:     uuid.NewString(),
 		Payload: payloadSerialized,
 	}
 

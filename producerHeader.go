@@ -49,15 +49,13 @@ func (producer *HeaderProducer) New(custom any) (*jwa.JWH, error) {
 	}
 
 	return &jwa.JWH{
-		JWHCommon: jwa.JWHCommon{
-			Typ:  producer.config.Typ,
-			CTY:  producer.config.CTY,
-			Alg:  jwa.None,
-			Crit: producer.config.Crit,
-			Iss:  producer.config.Issuer,
-			Sub:  producer.config.Subject,
-			Aud:  producer.config.Audience,
-		},
+		Typ:     producer.config.Typ,
+		CTY:     producer.config.CTY,
+		Alg:     jwa.None,
+		Crit:    producer.config.Crit,
+		Iss:     producer.config.Issuer,
+		Sub:     producer.config.Subject,
+		Aud:     producer.config.Audience,
 		Payload: customSerialized,
 	}, nil
 }

@@ -38,7 +38,7 @@ func TestPBES2KeyEncKWManager(t *testing.T) {
 		manager := jwek.NewPBES2KeyEncKWManager(&jwek.PBES2KeyEncKWManagerConfig{Secret: "a password"}, jwek.PBES2A256KW)
 
 		// SetHeader refuses to overwrite an algorithm already stamped on the header.
-		_, err := manager.SetHeader(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.RS256}})
+		_, err := manager.SetHeader(t.Context(), &jwa.JWH{Alg: jwa.RS256})
 		require.ErrorIs(t, err, jwt.ErrConflictingHeader)
 	})
 
@@ -51,7 +51,7 @@ func TestPBES2KeyEncKWManager(t *testing.T) {
 			Secret:     "a password",
 		}, jwek.PBES2A256KW)
 
-		header, err := manager.SetHeader(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: jwa.A256GCM}})
+		header, err := manager.SetHeader(t.Context(), &jwa.JWH{Enc: jwa.A256GCM})
 		require.NoError(t, err)
 
 		// RFC 7518 §4.8.1.1: a Salt Input shorter than 8 octets fails issuance.
@@ -68,7 +68,7 @@ func TestPBES2KeyEncKWDecoder(t *testing.T) {
 	)
 	decoder := jwek.NewPBES2KeyEncKWDecoder(&jwek.PBES2KeyEncKWDecoderConfig{Secret: "a password"}, jwek.PBES2A128KW)
 
-	header, err := manager.SetHeader(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: jwa.A256GCM}})
+	header, err := manager.SetHeader(t.Context(), &jwa.JWH{Enc: jwa.A256GCM})
 	require.NoError(t, err)
 
 	cek, err := manager.ComputeCEK(t.Context(), header)

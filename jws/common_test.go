@@ -55,7 +55,7 @@ func TestSignerVerifier(t *testing.T) {
 			t.Run("Error/AlgorithmAlreadySet", func(t *testing.T) {
 				t.Parallel()
 
-				_, err := keys.signer.Header(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: testCase.alg}})
+				_, err := keys.signer.Header(t.Context(), &jwa.JWH{Alg: testCase.alg})
 				require.ErrorIs(t, err, jwt.ErrConflictingHeader)
 			})
 
@@ -136,7 +136,7 @@ func TestSignerVerifier(t *testing.T) {
 			t.Run("Error/MalformedPayload", func(t *testing.T) {
 				t.Parallel()
 
-				header := strings.Split(token, ".")[0]
+				header, _, _ := strings.Cut(token, ".")
 
 				signed, err := keys.signer.Transform(t.Context(), &jwa.JWH{}, header+"."+testutils.UndecodableSegment)
 				require.NoError(t, err)
@@ -179,7 +179,7 @@ func TestSignerVerifier(t *testing.T) {
 
 				_, verifier := testCase.newSourced(newSource(key))
 
-				header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: testCase.alg}}
+				header := &jwa.JWH{Alg: testCase.alg}
 
 				payload, err := verifier.Transform(t.Context(), header, strings.Join(vector.JWS, "."))
 				require.NoError(t, err)
@@ -199,7 +199,7 @@ func TestCheckKey(t *testing.T) {
 
 	// The size floor reads only the modulus before any crypto, so a bogus small key exercises it
 	// without a slow weak-key generation.
-	smallRSAKey := &rsa.PrivateKey{PublicKey: rsa.PublicKey{N: big.NewInt(12345), E: 65537}}
+	smallRSAKey := &rsa.PrivateKey{N: big.NewInt(12345), E: 65537}
 
 	// |N| clears the bit-length floor, but N is negative. BitLen reads the absolute value, so only
 	// the sign check rejects it.
@@ -304,7 +304,7 @@ func TestCheckKey(t *testing.T) {
 			}
 
 			if testCase.verifier != nil {
-				header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: testCase.alg}}
+				header := &jwa.JWH{Alg: testCase.alg}
 
 				_, err := testCase.verifier.Transform(t.Context(), header, "header.payload.signature")
 				require.ErrorIs(t, err, jwt.ErrInvalidSecretKey)

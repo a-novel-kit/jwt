@@ -87,7 +87,7 @@ func TestSourcedSigner(t *testing.T) {
 				_, err := verifyOnlySigner.Header(t.Context(), &jwa.JWH{})
 				require.ErrorIs(t, err, jwk.ErrKeyNotFound)
 
-				named := &jwa.JWH{JWHCommon: jwa.JWHCommon{JWHEmbeddedKey: jwa.JWHEmbeddedKey{KID: verifyOnly.KID}}}
+				named := &jwa.JWH{KID: verifyOnly.KID}
 
 				_, err = verifyOnlySigner.Header(t.Context(), named)
 				require.ErrorIs(t, err, jwk.ErrJWKMismatch)

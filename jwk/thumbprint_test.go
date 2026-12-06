@@ -122,8 +122,8 @@ func TestThumbprint(t *testing.T) {
 		{
 			name: "Success/RFC9964",
 			key: &jwa.JWK{
-				JWKCommon: jwa.JWKCommon{KTY: jwa.KTYAKP, Alg: jwa.MLDSA44},
-				Payload:   zeroSeedPayload,
+				KTY: jwa.KTYAKP, Alg: jwa.MLDSA44,
+				Payload: zeroSeedPayload,
 			},
 			expect: rfc9964Thumbprint,
 		},
@@ -166,7 +166,7 @@ func TestThumbprint(t *testing.T) {
 		},
 		{
 			name:      "Error/InvalidPayload",
-			key:       &jwa.JWK{JWKCommon: jwa.JWKCommon{KTY: jwa.KTYOct}, Payload: json.RawMessage(`{"k":SECRET}`)},
+			key:       &jwa.JWK{KTY: jwa.KTYOct, Payload: json.RawMessage(`{"k":SECRET}`)},
 			expectErr: jwk.ErrNoThumbprint,
 		},
 		{
