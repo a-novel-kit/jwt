@@ -10,6 +10,7 @@ A modular JWT, JWS, JWE, and JWK library for Go.
 ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/a-novel-kit/jwt)
 ![GitHub repo file or directory count](https://img.shields.io/github/directory-file-count/a-novel-kit/jwt)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/a-novel-kit/jwt)
+
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/jwt/main.yaml)
 [![codecov](https://codecov.io/gh/a-novel-kit/jwt/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/jwt)
 
