@@ -218,8 +218,8 @@ func ephemeralAgreement(header *jwa.JWH, recipientKey *ecdh.PublicKey) ([]byte, 
 	}
 
 	header.EPK = &jwa.JWK{
-		JWKCommon: jwa.JWKCommon{KTY: serializers.ECDHKeyType(recipientKey.Curve())},
-		Payload:   publicKeySerialized,
+		KTY:     serializers.ECDHKeyType(recipientKey.Curve()),
+		Payload: publicKeySerialized,
 	}
 
 	z, err := ephemeralKey.ECDH(recipientKey)

@@ -59,12 +59,10 @@ type AESGCMEncryption struct {
 // https://datatracker.ietf.org/doc/html/rfc7518#section-5.3
 func NewAESGCMEncryption(config *AESGCMEncryptionConfig, preset AESGCMPreset) *AESGCMEncryption {
 	return &AESGCMEncryption{
-		contentEncryption: contentEncryption{
-			cekManager:     config.CEKManager,
-			additionalData: config.AdditionalData,
-			enc:            preset.Enc,
-			cekLen:         preset.KeyLen,
-		},
+		cekManager:     config.CEKManager,
+		additionalData: config.AdditionalData,
+		enc:            preset.Enc,
+		cekLen:         preset.KeyLen,
 	}
 }
 
@@ -111,12 +109,10 @@ type AESGCMDecryption struct {
 // https://datatracker.ietf.org/doc/html/rfc7518#section-5.3
 func NewAESGCMDecryption(config *AESGCMDecryptionConfig, preset AESGCMPreset) *AESGCMDecryption {
 	return &AESGCMDecryption{
-		contentDecryption: contentDecryption{
-			cekDecoder:     config.CEKDecoder,
-			additionalData: config.AdditionalData,
-			enc:            preset.Enc,
-			cekLen:         preset.KeyLen,
-		},
+		cekDecoder:     config.CEKDecoder,
+		additionalData: config.AdditionalData,
+		enc:            preset.Enc,
+		cekLen:         preset.KeyLen,
 	}
 }
 

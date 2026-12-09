@@ -52,11 +52,9 @@ func TestNewBasicClaims(t *testing.T) {
 		t.Parallel()
 
 		claims, err := jwt.NewBasicClaims(nil, jwt.ClaimsProducerConfig{
-			TargetConfig: jwt.TargetConfig{
-				Issuer:   "issuer",
-				Subject:  "subject",
-				Audience: jwa.Audience{"audience"},
-			},
+			Issuer:   "issuer",
+			Subject:  "subject",
+			Audience: jwa.Audience{"audience"},
 		})
 		require.NoError(t, err)
 

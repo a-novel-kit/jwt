@@ -24,7 +24,7 @@ func TestMLDSAVerifier(t *testing.T) {
 		require.NoError(t, err)
 
 		_, err = jws.NewMLDSAVerifier(publicKey.Key()).Transform(
-			t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.MLDSA65}}, "header.payload.signature",
+			t.Context(), &jwa.JWH{Alg: jwa.MLDSA65}, "header.payload.signature",
 		)
 		require.ErrorIs(t, err, jwt.ErrMismatchRecipientPlugin)
 	})
@@ -46,7 +46,7 @@ func TestMLDSAVerifier(t *testing.T) {
 		require.NoError(t, err)
 
 		payload, err := jws.NewMLDSAVerifier(publicKey).Transform(
-			t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.MLDSA44}}, vector.JWS,
+			t.Context(), &jwa.JWH{Alg: jwa.MLDSA44}, vector.JWS,
 		)
 		require.NoError(t, err)
 		require.Equal(t, "It’s a dangerous business, Frodo, going out your door.", string(payload))
@@ -93,7 +93,7 @@ func TestSourcedMLDSAVerifier(t *testing.T) {
 
 		verifier := jws.NewSourcedMLDSAVerifier(newSource(signing.verification))
 
-		_, err := verifier.Transform(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.Ed25519}}, token)
+		_, err := verifier.Transform(t.Context(), &jwa.JWH{Alg: jwa.Ed25519}, token)
 		require.ErrorIs(t, err, jwt.ErrMismatchRecipientPlugin)
 	})
 }

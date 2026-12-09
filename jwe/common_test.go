@@ -60,7 +60,7 @@ func TestContentEncryption(t *testing.T) {
 		}{
 			{
 				name:      "Error/EncAlreadySet",
-				header:    &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: plugin.enc}},
+				header:    &jwa.JWH{Enc: plugin.enc},
 				manager:   &fakeCEKManager{},
 				expectErr: jwt.ErrConflictingHeader,
 			},
@@ -213,7 +213,7 @@ func TestContentDecryption(t *testing.T) {
 			t.Run(string(plugin.enc)+"/"+testCase.name, func(t *testing.T) {
 				t.Parallel()
 
-				header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: testCase.enc, Zip: testCase.zip}}
+				header := &jwa.JWH{Enc: testCase.enc, Zip: testCase.zip}
 
 				_, err := plugin.newDecryption(testCase.decoder).Transform(t.Context(), header, testCase.rawToken)
 				require.ErrorIs(t, err, testCase.expectErr)

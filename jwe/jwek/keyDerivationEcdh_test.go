@@ -139,7 +139,7 @@ func TestECDHKeyAgrDecoder(t *testing.T) {
 			&jwek.ECDHKeyAgrDecoderConfig{RecipientKey: recipientKey.Key()}, jwek.ECDHKeyAgrPreset{Enc: "C20P"},
 		)
 
-		_, err := decoder.ComputeCEK(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.ECDHES, Enc: "C20P"}}, nil)
+		_, err := decoder.ComputeCEK(t.Context(), &jwa.JWH{Alg: jwa.ECDHES, Enc: "C20P"}, nil)
 		require.ErrorIs(t, err, jwt.ErrInvalidSecretKey)
 		require.NotErrorIs(t, err, jwt.ErrTokenRejected)
 	})

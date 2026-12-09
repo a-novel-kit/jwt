@@ -85,13 +85,11 @@ type AESCBCEncryption struct {
 // https://datatracker.ietf.org/doc/html/rfc7518#section-5.2
 func NewAESCBCEncryption(config *AESCBCEncryptionConfig, preset AESCBCPreset) *AESCBCEncryption {
 	return &AESCBCEncryption{
-		contentEncryption: contentEncryption{
-			cekManager:     config.CEKManager,
-			additionalData: config.AdditionalData,
-			enc:            preset.Enc,
-			cekLen:         preset.MACKeyLen + preset.EncKeyLen,
-		},
-		preset: preset,
+		cekManager:     config.CEKManager,
+		additionalData: config.AdditionalData,
+		enc:            preset.Enc,
+		cekLen:         preset.MACKeyLen + preset.EncKeyLen,
+		preset:         preset,
 	}
 }
 
@@ -144,13 +142,11 @@ type AESCBCDecryption struct {
 // https://datatracker.ietf.org/doc/html/rfc7518#section-5.2
 func NewAESCBCDecryption(config *AESCBCDecryptionConfig, preset AESCBCPreset) *AESCBCDecryption {
 	return &AESCBCDecryption{
-		contentDecryption: contentDecryption{
-			cekDecoder:     config.CEKDecoder,
-			additionalData: config.AdditionalData,
-			enc:            preset.Enc,
-			cekLen:         preset.MACKeyLen + preset.EncKeyLen,
-		},
-		preset: preset,
+		cekDecoder:     config.CEKDecoder,
+		additionalData: config.AdditionalData,
+		enc:            preset.Enc,
+		cekLen:         preset.MACKeyLen + preset.EncKeyLen,
+		preset:         preset,
 	}
 }
 

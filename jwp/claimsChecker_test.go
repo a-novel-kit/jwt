@@ -427,7 +427,7 @@ func TestClaimsCheckTarget(t *testing.T) {
 	t.Parallel()
 
 	// A token addressed to several audiences: a recipient passes if it names one of them.
-	claims := &jwa.Claims{ClaimsCommon: jwa.ClaimsCommon{Aud: jwa.Audience{"svc-a", "svc-b"}}}
+	claims := &jwa.Claims{Aud: jwa.Audience{"svc-a", "svc-b"}}
 
 	testCases := []struct {
 		name string

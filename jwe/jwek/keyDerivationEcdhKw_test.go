@@ -25,7 +25,7 @@ func TestECDHKeyAgrKWDecoder(t *testing.T) {
 		RecipientInfo: "recipient",
 	}, jwek.ECDHESA128KW)
 
-	header, err := manager.SetHeader(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: jwa.A256GCM}})
+	header, err := manager.SetHeader(t.Context(), &jwa.JWH{Enc: jwa.A256GCM})
 	require.NoError(t, err)
 
 	cek, err := manager.ComputeCEK(t.Context(), header)

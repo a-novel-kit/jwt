@@ -56,9 +56,7 @@ func TestKeyEmbedder(t *testing.T) {
 			config: jwp.EmbedKeyConfig{URL: "http://test.com"},
 
 			expect: &jwa.JWH{
-				JWHCommon: jwa.JWHCommon{
-					JWHEmbeddedKey: jwa.JWHEmbeddedKey{JKU: "http://test.com"},
-				},
+				JKU: "http://test.com",
 			},
 		},
 		{
@@ -67,9 +65,7 @@ func TestKeyEmbedder(t *testing.T) {
 			config: jwp.EmbedKeyConfig{Key: key.JWK},
 
 			expect: &jwa.JWH{
-				JWHCommon: jwa.JWHCommon{
-					JWHEmbeddedKey: jwa.JWHEmbeddedKey{KID: key.KID},
-				},
+				KID: key.KID,
 			},
 		},
 		{
@@ -78,9 +74,7 @@ func TestKeyEmbedder(t *testing.T) {
 			config: jwp.EmbedKeyConfig{Source: keySource},
 
 			expect: &jwa.JWH{
-				JWHCommon: jwa.JWHCommon{
-					JWHEmbeddedKey: jwa.JWHEmbeddedKey{KID: otherKey.KID},
-				},
+				KID: otherKey.KID,
 			},
 		},
 		{
@@ -89,9 +83,7 @@ func TestKeyEmbedder(t *testing.T) {
 			config: jwp.EmbedKeyConfig{Source: keySource, Key: key.JWK},
 
 			expect: &jwa.JWH{
-				JWHCommon: jwa.JWHCommon{
-					JWHEmbeddedKey: jwa.JWHEmbeddedKey{KID: otherKey.KID},
-				},
+				KID: otherKey.KID,
 			},
 		},
 		{
@@ -127,9 +119,7 @@ func TestKeyEmbedder(t *testing.T) {
 			config: jwp.EmbedKeyConfig{Key: publicKey, Embed: true},
 
 			expect: &jwa.JWH{
-				JWHCommon: jwa.JWHCommon{
-					JWHEmbeddedKey: jwa.JWHEmbeddedKey{KID: publicKey.KID, JWK: publicKey},
-				},
+				KID: publicKey.KID, JWK: publicKey,
 			},
 		},
 	}

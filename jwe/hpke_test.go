@@ -159,7 +159,7 @@ func TestHPKEDecryption(t *testing.T) {
 	require.NoError(t, err)
 
 	decrypter := jwe.NewHPKEDecryption(&jwe.HPKEDecryptionConfig{RecipientKey: privateKey.Key()}, jwe.HPKE0)
-	header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.HPKE0}}
+	header := &jwa.JWH{Alg: jwa.HPKE0}
 
 	testCases := []struct {
 		name string
@@ -175,7 +175,7 @@ func TestHPKEDecryption(t *testing.T) {
 		{
 			name:      "Error/OtherAlgorithm",
 			decrypter: decrypter,
-			header:    &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.HPKE7}},
+			header:    &jwa.JWH{Alg: jwa.HPKE7},
 			expectErr: jwt.ErrMismatchRecipientPlugin,
 		},
 		{

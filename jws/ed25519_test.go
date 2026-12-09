@@ -62,7 +62,7 @@ func TestED25519Verifier(t *testing.T) {
 
 		payload, err := jws.NewED25519Verifier(ed25519.PublicKey(rfcPublicKey)).Transform(
 			t.Context(),
-			&jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.EdDSA}}, //nolint:staticcheck // The vector predates RFC 9864.
+			&jwa.JWH{Alg: jwa.EdDSA}, //nolint:staticcheck // The vector predates RFC 9864.
 			"eyJhbGciOiJFZERTQSJ9.RXhhbXBsZSBvZiBFZDI1NTE5IHNpZ25pbmc."+
 				"hgyY0il_MGCjP0JzlnLWG1PPOt7-09PGcvMg3AIbQR6dWbhijcNR4ki4iylGjg5BhVsPt9g7sVvpAr_MuM0KAg",
 		)

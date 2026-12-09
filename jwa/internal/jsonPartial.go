@@ -101,9 +101,7 @@ func declaredMembers(typ reflect.Type) map[string]struct{} {
 
 	names := map[string]struct{}{}
 
-	for i := range typ.NumField() {
-		field := typ.Field(i)
-
+	for field := range typ.Fields() {
 		tag := field.Tag.Get("json")
 		if tag == "-" {
 			continue

@@ -19,7 +19,7 @@ func TestAESGCMKWDecoder(t *testing.T) {
 	manager := jwek.NewAESGCMKWManager(&jwek.AESGCMKWManagerConfig{WrapKey: wrapKey}, jwek.A128GCMKW)
 	decoder := jwek.NewAESGCMKWDecoder(&jwek.AESGCMKWDecoderConfig{WrapKey: wrapKey}, jwek.A128GCMKW)
 
-	header, err := manager.SetHeader(t.Context(), &jwa.JWH{JWHCommon: jwa.JWHCommon{Enc: jwa.A128GCM}})
+	header, err := manager.SetHeader(t.Context(), &jwa.JWH{Enc: jwa.A128GCM})
 	require.NoError(t, err)
 
 	cek, err := manager.ComputeCEK(t.Context(), header)

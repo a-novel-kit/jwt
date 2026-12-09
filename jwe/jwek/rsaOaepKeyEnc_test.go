@@ -26,7 +26,7 @@ func TestRSAOAEPKeyEncManager(t *testing.T) {
 			&jwek.RSAOAEPKeyEncManagerConfig{EncKey: &shortKey.PublicKey}, jwek.RSAOAEP256,
 		)
 
-		header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.RSAOAEP256, Enc: jwa.A256GCM}}
+		header := &jwa.JWH{Alg: jwa.RSAOAEP256, Enc: jwa.A256GCM}
 
 		_, err = manager.EncryptCEK(t.Context(), header, make([]byte, 32))
 		require.ErrorIs(t, err, jwt.ErrInvalidSecretKey)
@@ -45,7 +45,7 @@ func TestRSAOAEPKeyEncDecoder(t *testing.T) {
 
 		decoder := jwek.NewRSAOAEPKeyEncDecoder(&jwek.RSAOAEPKeyEncDecoderConfig{EncKey: shortKey}, jwek.RSAOAEP256)
 
-		header := &jwa.JWH{JWHCommon: jwa.JWHCommon{Alg: jwa.RSAOAEP256, Enc: jwa.A256GCM}}
+		header := &jwa.JWH{Alg: jwa.RSAOAEP256, Enc: jwa.A256GCM}
 
 		_, err = decoder.ComputeCEK(t.Context(), header, []byte("encrypted"))
 		require.ErrorIs(t, err, jwt.ErrInvalidSecretKey)
