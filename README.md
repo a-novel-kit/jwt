@@ -3,32 +3,18 @@
 A modular JWT, JWS, JWE, and JWK library for Go.
 
 [![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/agorastoryverse)](https://twitter.com/agorastoryverse)
-[![Discord](https://img.shields.io/discord/1315240114691248138?logo=discord)](https://discord.gg/rp4Qr8cA)
+[![Fluxer](https://img.shields.io/badge/Fluxer-Agora-blue?logo=fluxer)](https://fluxer.gg/zrf7UIAg)
 
 <hr />
 
 ![GitHub go.mod Go version](https://img.shields.io/github/go-mod/go-version/a-novel-kit/jwt)
 ![GitHub repo file or directory count](https://img.shields.io/github/directory-file-count/a-novel-kit/jwt)
 ![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/a-novel-kit/jwt)
+
 ![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/a-novel-kit/jwt/main.yaml)
 [![codecov](https://codecov.io/gh/a-novel-kit/jwt/graph/badge.svg)](https://codecov.io/gh/a-novel-kit/jwt)
 
 ![Coverage graph](https://codecov.io/gh/a-novel-kit/jwt/graphs/sunburst.svg)
-
-## What this is
-
-`github.com/a-novel-kit/jwt/v2` builds and reads JSON Web Tokens from composable parts. The root
-package produces and consumes tokens. Plugins sign, verify, encrypt, or decrypt them, and claims
-checks validate their content.
-
-The library exposes the JOSE standards directly. Use it when an application needs control over token
-headers, algorithms, key material, and the order in which plugins transform a token.
-
-The application owns key storage and distribution. The `jwk` package generates, parses, validates,
-and caches JSON Web Keys, while persisting private keys and publishing public key sets stay with the
-caller.
-
-The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/a-novel-kit/jwt/v2) is the full reference.
 
 ## Installation
 
@@ -36,6 +22,7 @@ The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/a-novel-kit/jwt/v2) is t
 go get github.com/a-novel-kit/jwt/v2
 ```
 
+The godoc on [pkg.go.dev](https://pkg.go.dev/github.com/a-novel-kit/jwt/v2) is the full reference.
 A release that requires action from consumers comes with a
 [migration guide](docs/migrations/README.md).
 
